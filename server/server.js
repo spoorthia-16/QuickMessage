@@ -3,10 +3,14 @@ import cors from "cors";
 import "dotenv/config";
 import http from "http";
 import jwt from "jsonwebtoken";
+import dns from "dns";
 import connectDB from "./lib/db.js"; // ✅ FIXED import
 import userRouter from "./routes/userRoutes.js";
 import messageRouter from "./routes/messageRoutes.js";
 import { Server } from "socket.io";
+
+// Use Google DNS as fallback for MongoDB connections
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 // Create express app and HTTP server
 const app = express();

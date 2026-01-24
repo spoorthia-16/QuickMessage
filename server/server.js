@@ -56,6 +56,11 @@ app.use(async (req, res, next) => {
   next();
 });
 
+// Root route
+app.get("/", (req, res) => {
+  res.json({ message: "QuickMessage API is running", status: "ok" });
+});
+
 // Test route
 app.get("/api/status", (req, res) => {
   res.send("Server is live!");
